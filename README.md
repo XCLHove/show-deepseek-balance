@@ -30,6 +30,7 @@ my-status · DeepSeek ¥23.45
 ## 环境要求
 
 - 支持 mods 的 Claude Code 2.1.x（本机验证版本 2.1.337）
+- GitHub 一键安装需要 Claude Code 2.1.275+
 - 终端界面（terminal surface）
 
 ## 安装与加载
@@ -174,12 +175,16 @@ Key 按以下顺序解析：
 ```text
 show-deepseek-balance/
 ├─ .claude-plugin/
-│  └─ plugin.json        # 插件名、版本、描述
+│  ├─ plugin.json        # 插件名、版本、作者、仓库
+│  ├─ marketplace.json   # GitHub marketplace 条目
+│  └─ types/             # 引擎生成，已 gitignore
 ├─ hooks/
 │  ├─ hooks.json         # 声明 register.ts 模块
 │  └─ register.ts        # Key 解析、请求、格式化与状态栏渲染
 ├─ types/
 │  └─ index.d.ts         # 插件状态类型声明
+├─ tsconfig.json         # 编辑器类型检查（extends 引擎生成配置）
+├─ .gitignore
 └─ README.md
 ```
 
@@ -196,7 +201,7 @@ claude --debug --plugin-dir F:\code\rust\show-deepseek-balance
 
 ## 卸载
 
-- 如果通过 GitHub marketplace 安装，使用 `/plugin uninstall show-deepseek-balance`（或 `/plugin` 界面卸载）。
+- 如果通过 GitHub marketplace 安装，使用 `/plugin uninstall show-deepseek-balance@xclhove`（或 `/plugin` 界面卸载）。
 - 删除对应 junction：`C:\Users\xclhove\.claude\dev-mods\<session-id>\show-deepseek-balance` 或 `C:\Users\xclhove\.claude\skills\show-deepseek-balance`；如果是复制的目录，则删除该目录。
 - 若使用 `CLAUDE_CODE_PLUGIN_DIRS`，从 `~/.claude/settings.json` 中移除该项目路径。
 - 如果 `DEEPSEEK_API_KEY` 只是为本插件添加的，可按需移除；不要因为卸载插件而删除 Claude Code 自身用于连接 DeepSeek 的 `ANTHROPIC_AUTH_TOKEN` / `ANTHROPIC_BASE_URL`。
