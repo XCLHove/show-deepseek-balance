@@ -214,7 +214,7 @@ claude --debug --plugin-dir F:\code\rust\show-deepseek-balance
 | 显示 `DeepSeek 未配置 Key` | 检查 `DEEPSEEK_API_KEY`，或 `ANTHROPIC_BASE_URL` 是否为 HTTPS 的 deepseek.com 域名并配置了 `ANTHROPIC_AUTH_TOKEN` |
 | 显示 `DeepSeek 获取失败` | 检查网络连通性、Key 是否有效、接口是否超时（10 秒）或返回异常 |
 | 状态栏出现两份余额 | 检查是否同时通过多种方式加载了同一插件，移除多余的 junction 或配置 |
-| GitHub 安装失败 | 确认仓库可访问；私有仓库需配置 GitHub SSH/凭证；确认 `.claude-plugin/marketplace.json` 存在且插件名正确 |
+| GitHub 安装失败 | 确认网络/代理能访问 github.com；私有仓库需配置 GitHub SSH/凭证；确认 `.claude-plugin/marketplace.json` 存在且插件名正确 |
 | 桌面端 / VSCode 扩展不显示 | 状态栏渲染只在终端界面触发，桌面端与扩展不支持 |
 
 其他限制：
