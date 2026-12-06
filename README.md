@@ -64,28 +64,28 @@ claude plugin install show-deepseek-balance --marketplace XCLHove/show-deepseek-
 
 ### 从 Gitee 安装
 
-国内网络可优先使用 Gitee 镜像：<https://gitee.com/xclhove/show-deepseek-balance>
+国内网络可优先使用 Gitee 镜像：<https://gitee.com/xclhove/show-deepseek-balance>（git URL：`https://gitee.com/xclhove/show-deepseek-balance.git`）
 
 在 Claude Code 终端会话中输入：
 
 ```text
-/plugin install show-deepseek-balance --marketplace https://gitee.com/xclhove/show-deepseek-balance
+/plugin install show-deepseek-balance --marketplace https://gitee.com/xclhove/show-deepseek-balance.git
 ```
 
 也可以分两步：
 
 ```text
-/plugin marketplace add https://gitee.com/xclhove/show-deepseek-balance
+/plugin marketplace add https://gitee.com/xclhove/show-deepseek-balance.git
 /plugin install show-deepseek-balance@xclhove
 ```
 
 从 shell 安装：
 
 ```powershell
-claude plugin install show-deepseek-balance --marketplace https://gitee.com/xclhove/show-deepseek-balance
+claude plugin install show-deepseek-balance --marketplace https://gitee.com/xclhove/show-deepseek-balance.git
 ```
 
-> `--marketplace` 的 `owner/repo` 简写只适用于 GitHub；Gitee 请使用完整 HTTPS URL。
+> `--marketplace` 的 `owner/repo` 简写只适用于 GitHub；Gitee 必须使用以 `.git` 结尾的完整 git URL，否则会被当作直接 marketplace JSON URL，报 `Invalid marketplace schema from URL`。
 
 ### 本地开发加载
 
@@ -239,7 +239,7 @@ claude --debug --plugin-dir F:\code\rust\show-deepseek-balance
 | 显示 `DeepSeek 未配置 Key` | 检查 `DEEPSEEK_API_KEY`，或 `ANTHROPIC_BASE_URL` 是否为 HTTPS 的 deepseek.com 域名并配置了 `ANTHROPIC_AUTH_TOKEN` |
 | 显示 `DeepSeek 获取失败` | 检查网络连通性、Key 是否有效、接口是否超时（10 秒）或返回异常 |
 | 状态栏出现两份余额 | 检查是否同时通过多种方式加载了同一插件，移除多余的 junction 或配置 |
-| GitHub/Gitee 安装失败 | 确认网络/代理能访问对应站点；私有仓库需配置对应平台的凭证；确认 `.claude-plugin/marketplace.json` 存在且插件名正确 |
+| GitHub/Gitee 安装失败 | 确认网络/代理能访问对应站点；Gitee 必须使用以 `.git` 结尾的 git URL；私有仓库需配置对应平台的凭证；确认 `.claude-plugin/marketplace.json` 存在且插件名正确 |
 | 桌面端 / VSCode 扩展不显示 | 状态栏渲染只在终端界面触发，桌面端与扩展不支持 |
 
 其他限制：
