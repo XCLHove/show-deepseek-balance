@@ -1,0 +1,13 @@
+{
+  "name": "xclhove",
+  "description": "Claude Code plugins by XCLHove",
+  "owner": {
+    "name": "XCLHove"
+  },
+  "plugins": [
+    {
+      "name": "show-deepseek-balance",
+      "source": "./"
+    }
+  ]
+}

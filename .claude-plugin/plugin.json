@@ -1,0 +1,10 @@
+{
+  "name": "show-deepseek-balance",
+  "version": "0.1.0",
+  "description": "Show DeepSeek API balance in the Claude Code status line, refreshed every 60 seconds",
+  "author": {
+    "name": "XCLHove"
+  },
+  "repository": "https://github.com/XCLHove/show-deepseek-balance",
+  "types": "./types/index.d.ts"
+}
