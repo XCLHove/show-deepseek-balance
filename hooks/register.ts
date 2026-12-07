@@ -66,7 +66,7 @@ async function fetchBalance($: EngineInterface, key: string): Promise<string> {
   const amount = Number.isFinite(value) ? value.toFixed(2) : info.total_balance
   const suffix = data.is_available === false ? ' (余额不足)' : ''
 
-  return `DeepSeek ${symbol}${amount}${suffix}`
+  return `DeepSeek ${symbol}${amount}${suffix} (${getNowTime()})`
 }
 
 async function refresh($: EngineInterface): Promise<void> {
@@ -105,4 +105,15 @@ export const register: Register = on => {
 
     return next({ ...e, props: { ...e.props, text } })
   })
+}
+
+function getNowTime(): string {
+  const now = new Date()
+  const YYYY = now.getFullYear()
+  const MM = String(now.getMonth() + 1).padStart(2, '0')
+  const DD = String(now.getDate()).padStart(2, '0')
+  const HH = String(now.getHours()).padStart(2, '0')
+  const mm = String(now.getMinutes()).padStart(2, '0')
+  const ss = String(now.getSeconds()).padStart(2, '0')
+  return `${YYYY}-${MM}-${DD} ${HH}:${mm}:${ss}`
 }
