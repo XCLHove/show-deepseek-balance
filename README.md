@@ -88,6 +88,25 @@ claude plugin install show-deepseek-balance --marketplace https://gitee.com/xclh
 
 > `--marketplace` 的 `owner/repo` 简写只适用于 GitHub；Gitee 必须使用以 `.git` 结尾的完整 git URL，否则会被当作直接 marketplace JSON URL，报 `Invalid marketplace schema from URL`。
 
+### 更新
+
+在 Claude Code 终端会话中更新到最新版本：
+
+```text
+/plugin marketplace update xclhove
+/plugin update show-deepseek-balance@xclhove
+/reload-plugins
+```
+
+也可以从 shell 更新：
+
+```powershell
+claude plugin marketplace update xclhove
+claude plugin update show-deepseek-balance@xclhove
+```
+
+`claude plugin update` 之后需要重启 Claude Code，或在会话内执行 `/reload-plugins`，新版本才会生效。更新后可用 `claude plugin list` 确认版本号。
+
 ### 本地开发加载
 
 项目本身可直接作为本地插件加载，不需要构建或安装依赖。
