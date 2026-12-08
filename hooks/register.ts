@@ -66,7 +66,7 @@ async function fetchBalance($: EngineInterface, key: string): Promise<string> {
   const amount = Number.isFinite(value) ? value.toFixed(2) : info.total_balance
   const suffix = data.is_available === false ? ' (余额不足)' : ''
 
-  return `DeepSeek ${symbol}${amount}${suffix} (${getNowTime()})`
+  return `DeepSeek 余额 ${symbol}${amount}${suffix} (${getNowTime()})`
 }
 
 async function refresh($: EngineInterface): Promise<void> {
